@@ -1,0 +1,36 @@
+name: openpgp
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  # Daily: catches a changed or revoked key on the website and subkeys close to expiry.
+  schedule: [{cron: "17 5 * * *"}]
+permissions: {contents: read}
+jobs:
+  keys:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: python -I scripts/test_check_openpgp.py
+      - run: python -I scripts/check-openpgp.py
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install ruff==0.17.7
+      - run: ruff check .
+  reuse:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: fsfe/reuse-action@v5
+  secrets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with: {fetch-depth: 0}
+      - run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2 git --redact --verbose /repo

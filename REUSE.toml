@@ -7,7 +7,13 @@ SPDX-FileCopyrightText = "2026 PLDS Research"
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
-path = ["openpgp/**"]
+path = ["openpgp/*.asc"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 PLDS Research"
 SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["scripts/**", ".github/**", "openpgp/fingerprints.txt"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 PLDS Research"
+SPDX-License-Identifier = "Apache-2.0"
