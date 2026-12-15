@@ -1,0 +1,136 @@
+# Registry of the PLDS OpenPGP keys and subkeys.
+#
+# Verify a signature against this file: the primary fingerprint in VALIDSIG
+# must be a key below, the signing subkey must be listed under it with
+# usage "signing", and the signature time must fall inside its validity and
+# before distrust_signatures_after when that is set.
+#
+# Times are UTC. A subkey that expired is not revoked; signatures it made
+# while valid stay valid. No secret material, passphrases or storage details
+# are kept here.
+
+schema_version: 1
+updated: 2026-12-15
+
+publication:
+  website:
+    - https://as214507.eu/contacts/#verify-releases
+    - https://as214507.lv/contacts/#verify-releases
+  github_repository: https://github.com/plds-research/.github/tree/main/openpgp
+  github_account_signing_key: https://github.com/admincheg.gpg
+  wkd: https://openpgpkey.plds.lv/.well-known/openpgpkey/plds.lv/
+  keyservers:
+    - https://keys.openpgp.org/
+    - https://keyserver.ubuntu.com/
+
+keys:
+  - name: PLDS Root Authority
+    uid: PLDS Root Authority <root@plds.lv>
+    fingerprint: CA6CA0B57148A292895B82993C56514521AE51F5
+    role: root
+    purpose: Certifies the PLDS operational keys. Signs nothing else.
+    algorithm: ed25519
+    capabilities: [certify]
+    created: 2026-12-15T14:51:26Z
+    expires: 2036-12-12T14:51:26Z
+    status: active
+    certified_by: []
+    published:
+      website: true
+      github_repository: true
+      github_account_signing_key: false
+      wkd: planned
+      keys.openpgp.org: true
+      keyserver.ubuntu.com: true
+    rotation: >-
+      Validity extended in an offline ceremony at least 12 months before
+      expiry. Replaced only on compromise or algorithm retirement; a new
+      Root then re-certifies every operational key.
+    subkeys: []
+
+  - name: PLDS Research
+    uid: PLDS Research <research@plds.lv>
+    fingerprint: 705C27A825DD3B2A294CDFABBE847604FAC825A7
+    role: operational
+    purpose: >-
+      Corporate identity of PLDS Research: signed commits, release tags,
+      release checksum files and this registry.
+    algorithm: ed25519
+    capabilities: [certify]
+    created: 2026-12-15T14:52:00Z
+    expires: 2031-12-14T14:52:00Z
+    status: active
+    certified_by:
+      - fingerprint: CA6CA0B57148A292895B82993C56514521AE51F5
+        signature_class: "0x10"
+        created: 2026-12-15T14:53:00Z
+    published:
+      website: true
+      github_repository: true
+      github_account_signing_key: true
+      wkd: planned
+      keys.openpgp.org: true
+      keyserver.ubuntu.com: true
+    rotation: >-
+      Primary validity extended in an offline ceremony at least 6 months
+      before expiry. Subkeys are extended or replaced pair by pair at least
+      3 months before expiry; one pair is never rotated together with the
+      other.
+    # Pairs approved by the owner on 2026-12-15. Each pair must keep a valid
+    # subkey for every required capability while its role is working or backup.
+    pairs:
+      - name: A
+        role: working
+        required_capabilities: [sign, authenticate]
+      - name: B
+        role: backup
+        required_capabilities: [sign, authenticate]
+    subkeys:
+      - fingerprint: 2D6526D9D46F73D25FB7FEE41072BE1DD5701F68
+        pair: A
+        usage: signing
+        algorithm: ed25519
+        capabilities: [sign]
+        created: 2026-12-15T14:53:36Z
+        expires: 2028-12-14T14:53:36Z
+        status: active
+        token_role: pending
+        revoked: null
+        revocation_reason: null
+        distrust_signatures_after: null
+      - fingerprint: 7C2AA1E2A94A4C7546A68F0C0CB1E802EC676900
+        pair: A
+        usage: authentication
+        algorithm: ed25519
+        capabilities: [authenticate]
+        created: 2026-12-15T14:53:44Z
+        expires: 2028-12-14T14:53:44Z
+        status: active
+        token_role: pending
+        revoked: null
+        revocation_reason: null
+        distrust_signatures_after: null
+      - fingerprint: 98E85D361C1475996801ED7C98FDA3F85FEF9882
+        pair: B
+        usage: signing
+        algorithm: ed25519
+        capabilities: [sign]
+        created: 2026-12-15T14:53:53Z
+        expires: 2028-12-14T14:53:53Z
+        status: active
+        token_role: pending
+        revoked: null
+        revocation_reason: null
+        distrust_signatures_after: null
+      - fingerprint: C6675429387D3B307EFD96DDB72BBD4F67E1052A
+        pair: B
+        usage: authentication
+        algorithm: ed25519
+        capabilities: [authenticate]
+        created: 2026-12-15T14:53:59Z
+        expires: 2028-12-14T14:53:59Z
+        status: active
+        token_role: pending
+        revoked: null
+        revocation_reason: null
+        distrust_signatures_after: null
