@@ -48,9 +48,22 @@ ranges and never touch the production network.
 
 Commits, release tags and release checksum files in this organisation are
 signed with the OpenPGP key of PLDS Research, which is certified by the PLDS
-Root Authority key. Compare the fingerprints with the ones published on
-[as214507.eu/contacts](https://as214507.eu/contacts/#verify-releases) before
-you trust them.
+Root Authority key.
+
+Checking a signature answers two separate questions:
+
+1. **Is the Root Authority key genuine?** This is a matter of trust, not
+   cryptography. This page and the key files in this repository come from the
+   same place, so comparing them with each other proves nothing if that place
+   is compromised. Compare the Root Authority fingerprint with a source you
+   trust independently of GitHub, for example
+   [as214507.eu/contacts](https://as214507.eu/contacts/#verify-releases) or a
+   fingerprint you received from us directly.
+2. **Did the Root Authority certify the PLDS Research key?** This is
+   cryptography: `gpg --check-sigs` must show a valid signature (`sig!`) by the
+   Root Authority on the PLDS Research key. It proves only that the Root
+   Authority key made that signature; whether that means anything depends on
+   the first question.
 
 | Key | Fingerprint |
 |---|---|
@@ -63,8 +76,9 @@ They are for signatures only; do not use them to encrypt mail to us.
 
 ```sh
 gpg --import plds-root.asc plds-research.asc
+gpg --fingerprint root@plds.lv        # 1: compare with an independent source
 gpg --fingerprint research@plds.lv
-gpg --check-sigs research@plds.lv     # certified by PLDS Root Authority
+gpg --check-sigs research@plds.lv     # 2: sig! by PLDS Root Authority
 gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c SHA256SUMS
 git tag -v v0.1.0                     # in a clone
 ```
