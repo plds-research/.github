@@ -45,8 +45,8 @@ TIMEOUT = 30
 RETRIES = 3
 RETRY_DELAY = 5
 
-# WKD (advanced method) is approved but not rolled out yet; switch to True once it serves the keys.
-WKD_LIVE = False
+# WKD (advanced method, openpgpkey.plds.lv) is live since 2026-12-15; False skips the channel.
+WKD_LIVE = True
 
 CAPS = {"certify": "c", "sign": "s", "encrypt": "e", "authenticate": "a"}
 

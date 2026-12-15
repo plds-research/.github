@@ -39,7 +39,7 @@ keys:
       website: true
       github_repository: true
       github_account_signing_key: false
-      wkd: planned
+      wkd: true
       keys.openpgp.org: true
       keyserver.ubuntu.com: true
     rotation: >-
@@ -68,7 +68,7 @@ keys:
       website: true
       github_repository: true
       github_account_signing_key: true
-      wkd: planned
+      wkd: true
       keys.openpgp.org: true
       keyserver.ubuntu.com: true
     rotation: >-
